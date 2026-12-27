@@ -28,6 +28,10 @@ if (MSVC)
         $<$<AND:$<COMPILE_LANGUAGE:CXX>,$<CXX_COMPILER_ID:MSVC>>:/MP${SD_MSVC_MP_COUNT}>
         $<$<COMPILE_LANGUAGE:CXX>:/utf-8>
     )
+    # MSVC and clang-cl enable exceptions by default, but CMake only adds
+    # /EHsc for the MSVC generator. With other generators (e.g. Ninja)
+    # clang-cl defaults to exceptions disabled, which rejects try/catch.
+    add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:/EHsc>")
 endif()
 
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
